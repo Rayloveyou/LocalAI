@@ -1,0 +1,11 @@
+# Downloaded models and backends (persistent data)
+data/
+
+# Model config files should be tracked
+!models/*.yaml
+
+# Docker
+.env
+
+# Logs
+*.log

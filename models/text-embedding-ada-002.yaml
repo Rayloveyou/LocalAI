@@ -1,0 +1,10 @@
+name: text-embedding-ada-002
+backend: llama-cpp
+embeddings: true
+
+parameters:
+  model: all-MiniLM-L6-v2.Q4_K_M.gguf
+
+# Sử dụng llama-cpp backend cho embeddings
+context_size: 512
+batch: 512

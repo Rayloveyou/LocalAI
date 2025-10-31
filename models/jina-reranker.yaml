@@ -1,0 +1,6 @@
+name: jina-reranker-v1-base-en
+backend: llama-cpp
+parameters:
+  model: jina-reranker-v1-tiny-en.f16.gguf
+embeddings: true
+reranking: true

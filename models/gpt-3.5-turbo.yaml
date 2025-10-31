@@ -1,0 +1,23 @@
+name: gpt-3.5-turbo
+backend: llama-cpp
+
+parameters:
+  model: tinyllama-1.1b-chat-v1.0.Q4_K_M.gguf
+  temperature: 0.7
+  top_k: 40
+  top_p: 0.9
+
+context_size: 512
+f16: true
+threads: 4
+batch: 512
+
+template:
+  chat: |
+    <|system|>
+    {{.SystemPrompt}}</s>
+    <|user|>
+    {{.Input}}</s>
+    <|assistant|>
+  completion: |
+    {{.Input}}

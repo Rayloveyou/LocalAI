@@ -1,0 +1,21 @@
+services:
+  localai:
+    image: quay.io/go-skynet/local-ai:latest
+    container_name: localai
+    ports:
+      - "8080:8080"
+    environment:
+      - DEBUG=true
+      - THREADS=4
+      - CONTEXT_SIZE=512
+      - MODELS_PATH=/models
+    volumes:
+      - ./models:/models                      # Config files (.yaml)
+      - ./data/downloaded-models:/tmp/localai/models  # Downloaded models (.gguf) - PERSISTENT
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
